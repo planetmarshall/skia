@@ -20,6 +20,7 @@
 #include "src/core/SkWriteBuffer.h"
 #include "src/text/GlyphRun.h"
 
+#include <functional>
 #include <utility>
 
 std::vector<SkTextBlobTrace::Record> SkTextBlobTrace::CreateBlobTrace(
@@ -111,7 +112,8 @@ void SkTextBlobTrace::Capture::capture(
 void SkTextBlobTrace::Capture::dump(SkWStream* dst) const {
     SkTLazy<SkFILEWStream> fileStream;
     if (!dst) {
-        uint32_t id = SkChecksum::Mix(reinterpret_cast<uintptr_t>(this));
+        std::hash<const void*> ptr_hash;
+        uint32_t id = static_cast<uint32_t>(ptr_hash(this));
         SkString f = SkStringPrintf("diff-canvas-%08x-%04zu.trace", id, fBlobCount);
         dst = fileStream.init(f.c_str());
         if (!fileStream->isValid()) {
