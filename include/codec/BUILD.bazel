@@ -43,6 +43,14 @@ skia_filegroup(
     visibility = ["//src/codec:__pkg__"],
 )
 
+KTX_PUBLIC_HDRS = ["SkKtxDecoder.h"]
+
+skia_filegroup(
+    name = "ktx_public_hdrs",
+    srcs = KTX_PUBLIC_HDRS,
+    visibility = ["//src/codec:__pkg__"],
+)
+
 GIF_PUBLIC_HDRS = ["SkGifDecoder.h"]
 
 skia_filegroup(
@@ -118,6 +126,7 @@ generate_cpp_files_for_headers(
               ICO_PUBLIC_HDRS +
               JPEG_PUBLIC_HDRS +
               JPEGXL_PUBLIC_HDRS +
+              KTX_PUBLIC_HDRS +
               PNG_PUBLIC_HDRS +
               WBMP_PUBLIC_HDRS +
               WEBP_PUBLIC_HDRS,

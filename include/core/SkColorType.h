@@ -140,7 +140,9 @@ enum SkColorType : int {
     //    Bits: [R:7..0]
     kR8_unorm_SkColorType,
 
-    kLastEnum_SkColorType     = kR8_unorm_SkColorType, //!< last valid value
+    kRGBA_BC7_SkColorType,
+
+    kLastEnum_SkColorType     = kRGBA_BC7_SkColorType, //!< last valid value
 
 #if SK_PMCOLOR_BYTE_ORDER(B,G,R,A)
     kN32_SkColorType          = kBGRA_8888_SkColorType,//!< native 32-bit BGRA encoding

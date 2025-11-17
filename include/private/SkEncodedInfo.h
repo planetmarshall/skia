@@ -85,6 +85,9 @@ public:
         kRGB_Color,
         kRGBA_Color,
 
+        // Hardware compression
+        kHW_Compressed,
+
         // BMP
         kBGR_Color,
         kBGRX_Color,
@@ -155,6 +158,11 @@ public:
                                            kN32_SkColorType      ;
         auto alpha = kOpaque_Alpha == fAlpha ? kOpaque_SkAlphaType
                                              : kUnpremul_SkAlphaType;
+
+        // Images using hardware compression are never actually decoded
+        if (fColor == kHW_Compressed) {
+            ct = kRGBA_BC7_SkColorType;
+        }
         sk_sp<SkColorSpace> cs = fProfile ? SkColorSpace::Make(*fProfile->profile())
                                           : nullptr;
         if (!cs) {
@@ -293,6 +301,8 @@ private:
             case k565_Color:
                 SkASSERT(kOpaque_Alpha == alpha);
                 SkASSERT(8 == bitsPerComponent);
+                return;
+            case kHW_Compressed:
                 return;
         }
         SkASSERT(false);  // Unrecognized `color` enum value.

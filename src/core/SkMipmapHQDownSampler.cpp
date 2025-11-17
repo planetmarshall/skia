@@ -5,6 +5,7 @@
  * found in the LICENSE file.
  */
 
+#include "include/core/SkColorType.h"
 #include "include/core/SkTypes.h"
 
 #ifndef SK_USE_DRAWING_MIPMAP_DOWNSAMPLER
@@ -585,6 +586,7 @@ std::unique_ptr<SkMipmapDownSampler> SkMipmap::MakeDownSampler(const SkPixmap& r
         case kBGRA_10101010_XR_SkColorType:
         case kRGBA_10x6_SkColorType:
         case kRGBA_F32_SkColorType:
+        case kRGBA_BC7_SkColorType:
             return nullptr;
 
         case kSRGBA_8888_SkColorType:  // TODO: needs careful handling

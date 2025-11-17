@@ -75,6 +75,10 @@
 #if defined(SK_CODEC_DECODES_WEBP)
 #include "include/codec/SkWebpDecoder.h"
 #endif
+
+#if defined(SK_CODEC_DECODES_KTX)
+#include "include/codec/SkKtxDecoder.h"
+#endif
 #endif // !defined(SK_DISABLE_LEGACY_INIT_DECODERS)
 
 namespace SkCodecs {
@@ -121,6 +125,9 @@ static std::vector<Decoder>* get_decoders_for_editing() {
 #endif
 #if defined(SK_CODEC_DECODES_RAW)
             decoders->push_back(SkRawDecoder::Decoder());
+#endif
+#if defined(SK_CODEC_DECODES_KTX)
+            decoders->push_back(SkKtxDecoder::Decoder());
 #endif
         }
     });

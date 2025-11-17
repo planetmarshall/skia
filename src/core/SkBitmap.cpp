@@ -130,8 +130,7 @@ bool SkBitmap::setInfo(const SkImageInfo& info, size_t rowBytes) {
     if (info.width() < 0 || info.height() < 0) {
         return reset_return_false(this);
     }
-
-    if (kUnknown_SkColorType == info.colorType()) {
+    else if (kUnknown_SkColorType == info.colorType()) {
         rowBytes = 0;
     } else if (0 == rowBytes) {
         rowBytes = (size_t)mrb;

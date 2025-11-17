@@ -165,6 +165,36 @@ skia_cc_library(
     ],
 )
 
+KTX_DECODE_HDRS = [
+    "SkKtxCodec.h"
+]
+
+KTX_DECODE_SRCS = [
+    "SkKtxCodec.cpp"
+]
+
+skia_cc_library(
+    name = "ktx_decode",
+    srcs = KTX_DECODE_SRCS,
+    hdrs = KTX_DECODE_HDRS + [
+        "//include/codec:any_codec_hdrs",
+        "//include/codec:ktx_public_hdrs",
+    ],
+    defines = ["SK_CODEC_DECODES_KTX"],
+    features = ["layering_check"],
+    visibility = ["//:__subpackages__"],
+    deps = [
+        ":any_decoder",
+        "//modules/skcms",
+        "//src/base",
+        "//src/core",
+        "//src/core:core_priv",
+        "@KTX-Software"
+    ],
+)
+
+
+
 GIF_DECODE_SRCS = ["SkWuffsCodec.cpp"]
 
 skia_cc_library(

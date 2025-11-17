@@ -93,6 +93,7 @@ static bool convert_to_alpha8(const SkImageInfo& dstInfo,       void* vdst, size
 
     switch (srcInfo.colorType()) {
         case kUnknown_SkColorType:
+        case kRGBA_BC7_SkColorType:
         case kAlpha_8_SkColorType: {
             // Unknown should never happen.
             // Alpha8 should have been handled by rect_memcpy().
