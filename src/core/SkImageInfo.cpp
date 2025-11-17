@@ -44,7 +44,7 @@ int SkColorTypeBytesPerPixel(SkColorType ct) {
         case kR16G16B16A16_unorm_SkColorType: return 8;
         case kSRGBA_8888_SkColorType:         return 4;
         case kR8_unorm_SkColorType:           return 1;
-        case kRGBA_BC7_SkColorType:           return 1;
+        case kRGBA_ASTC4x4_SkColorType:       return 1;
     }
     SkUNREACHABLE;
 }
@@ -261,7 +261,7 @@ bool SkColorTypeValidateAlphaType(SkColorType colorType, SkAlphaType alphaType,
         case kRGBA_F16_SkColorType:
         case kRGBA_F32_SkColorType:
         case kBGRA_10101010_XR_SkColorType:
-        case kRGBA_BC7_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
         case kR16G16B16A16_unorm_SkColorType:
             if (kUnknown_SkAlphaType == alphaType) {
                 return false;

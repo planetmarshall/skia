@@ -42,7 +42,7 @@ static inline uint32_t SkColorTypeChannelFlags(SkColorType ct) {
         case kR16G16B16A16_unorm_SkColorType: return kRGBA_SkColorChannelFlags;
         case kSRGBA_8888_SkColorType:         return kRGBA_SkColorChannelFlags;
         case kR8_unorm_SkColorType:           return kRed_SkColorChannelFlag;
-        case kRGBA_BC7_SkColorType:        return kRGBA_SkColorChannelFlags;
+        case kRGBA_ASTC4x4_SkColorType:       return kRGBA_SkColorChannelFlags;
     }
     SkUNREACHABLE;
 }
@@ -102,7 +102,7 @@ static int SkColorTypeShiftPerPixel(SkColorType ct) {
         case kR16G16B16A16_unorm_SkColorType: return 3;
         case kSRGBA_8888_SkColorType:         return 2;
         case kR8_unorm_SkColorType:           return 0;
-        case kRGBA_BC7_SkColorType:           return 0;
+        case kRGBA_ASTC4x4_SkColorType:       return 0;
     }
     SkUNREACHABLE;
 }
@@ -148,7 +148,7 @@ static inline bool SkColorTypeIsNormalized(SkColorType ct) {
         case kR16G16B16A16_unorm_SkColorType:
         case kSRGBA_8888_SkColorType:
         case kR8_unorm_SkColorType:
-        case kRGBA_BC7_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
             return true;
 
         case kBGRA_10101010_XR_SkColorType:
@@ -202,7 +202,7 @@ static inline int SkColorTypeMaxBitsPerChannel(SkColorType ct) {
         case kRGB_F16F16F16x_SkColorType:
         case kR16G16_float_SkColorType:
             return 16;
-        case kRGBA_BC7_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
             return 8;
 
         case kRGBA_F32_SkColorType:

@@ -25,7 +25,7 @@ class SkKtxCodec: public SkCodec {
 
         bool conversionSupported(const SkImageInfo& info, bool, bool) override {
             // could we possibly indicate conversion to the required HW compression type here?
-            return info.colorType() == kRGBA_BC7_SkColorType;
+            return info.colorType() == kRGBA_ASTC4x4_SkColorType;
         }
 
         /**

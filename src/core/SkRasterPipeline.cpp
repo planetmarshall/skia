@@ -336,10 +336,12 @@ void SkRasterPipeline::appendMatrix(SkArenaAlloc* alloc, const SkMatrix& matrix)
 
 void SkRasterPipeline::appendLoad(SkColorType ct, const SkRasterPipelineContexts::MemoryCtx* ctx) {
     switch (ct) {
-        case kUnknown_SkColorType: SkASSERT(false); break;
+        case kUnknown_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
+            SkASSERT(false);
+            break;
 
         case kAlpha_8_SkColorType:           this->append(Op::load_a8,      ctx); break;
-        case kRGBA_BC7_SkColorType:             this->append(Op::load_a8, ctx); break;
         case kA16_unorm_SkColorType:         this->append(Op::load_a16,     ctx); break;
         case kA16_float_SkColorType:         this->append(Op::load_af16,    ctx); break;
         case kRGB_565_SkColorType:           this->append(Op::load_565,     ctx); break;
@@ -408,7 +410,7 @@ void SkRasterPipeline::appendLoadDst(SkColorType ct,
                                      const SkRasterPipelineContexts::MemoryCtx* ctx) {
     switch (ct) {
         case kUnknown_SkColorType: SkASSERT(false); break;
-        case kRGBA_BC7_SkColorType: SkASSERT(false); break;
+        case kRGBA_ASTC4x4_SkColorType: SkASSERT(false); break;
 
         case kAlpha_8_SkColorType:            this->append(Op::load_a8_dst,      ctx); break;
         case kA16_unorm_SkColorType:          this->append(Op::load_a16_dst,     ctx); break;
@@ -481,7 +483,7 @@ void SkRasterPipeline::appendLoadDst(SkColorType ct,
 void SkRasterPipeline::appendStore(SkColorType ct, const SkRasterPipelineContexts::MemoryCtx* ctx) {
     switch (ct) {
         case kUnknown_SkColorType: SkASSERT(false); break;
-        case kRGBA_BC7_SkColorType: SkASSERT(false); break;
+        case kRGBA_ASTC4x4_SkColorType: SkASSERT(false); break;
 
         case kAlpha_8_SkColorType:            this->append(Op::store_a8,      ctx); break;
         case kR8_unorm_SkColorType:           this->append(Op::store_r8,      ctx); break;

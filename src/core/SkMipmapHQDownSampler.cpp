@@ -586,7 +586,7 @@ std::unique_ptr<SkMipmapDownSampler> SkMipmap::MakeDownSampler(const SkPixmap& r
         case kBGRA_10101010_XR_SkColorType:
         case kRGBA_10x6_SkColorType:
         case kRGBA_F32_SkColorType:
-        case kRGBA_BC7_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
             return nullptr;
 
         case kSRGBA_8888_SkColorType:  // TODO: needs careful handling

@@ -161,7 +161,7 @@ public:
 
         // Images using hardware compression are never actually decoded
         if (fColor == kHW_Compressed) {
-            ct = kRGBA_BC7_SkColorType;
+            ct = kRGBA_ASTC4x4_SkColorType;
         }
         sk_sp<SkColorSpace> cs = fProfile ? SkColorSpace::Make(*fProfile->profile())
                                           : nullptr;

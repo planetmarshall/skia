@@ -659,7 +659,7 @@ static constexpr GrColorType SkColorTypeToGrColorType(SkColorType ct) {
         case kR16G16_float_SkColorType:       return GrColorType::kRG_F16;
         case kR16G16B16A16_unorm_SkColorType: return GrColorType::kRGBA_16161616;
         case kR8_unorm_SkColorType:           return GrColorType::kR_8;
-        case kRGBA_BC7_SkColorType:        return GrColorType::kUnknown;
+        case kRGBA_ASTC4x4_SkColorType:        return GrColorType::kUnknown;
     }
     SkUNREACHABLE;
 }

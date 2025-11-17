@@ -94,7 +94,7 @@ SkCodec::Result SkKtxCodec::onGetPixels(const SkImageInfo& dstInfo, void* dst, s
 
     auto texture = ktxTexture(fTexture);
     if (ktxTexture_NeedsTranscoding(texture)) {
-        const auto format = KTX_TTF_BC7_RGBA;
+        const auto format = KTX_TTF_ASTC_4x4_RGBA;
         // 'Basis' here refers to the intermediate format. It may not necessarily
         // be Basis Universal, it could be UASTC
         if (!CheckKtxResult(ktxTexture2_TranscodeBasis(
@@ -102,28 +102,25 @@ SkCodec::Result SkKtxCodec::onGetPixels(const SkImageInfo& dstInfo, void* dst, s
             format,
             0))) {
                 return SkCodec::kInvalidConversion;
-            }
-
-        const auto bytes = ktxTexture_GetDataSizeUncompressed(texture);
-        if (dstInfo.computeByteSize(rowBytes) < bytes) {
-            // destination buffer is incorrect size?
-            return SkCodec::kInternalError;
         }
+    }
 
-        // TODO we need a contiguous buffer, not a scanline buffer
-        // just use a temp staging area for now
-        const auto srcRowBytes = dstInfo.width();
-        auto j = 0;
-        for (j = 0; j < dstInfo.height(); ++j) {
-            auto dstRow = static_cast<uint8_t *>(dst) + rowBytes * j;
-            auto srcRow = fTexture->pData + srcRowBytes * j;
-            memcpy(dstRow, srcRow, srcRowBytes);
-        }
-        *rowsDecodedPtr = j;
+    const auto bytes = ktxTexture_GetDataSizeUncompressed(texture);
+    if (dstInfo.computeByteSize(rowBytes) < bytes) {
+        // destination buffer is incorrect size?
+        return SkCodec::kInternalError;
     }
-    else {
-        SkASSERT(false);
+
+    // TODO we need a contiguous buffer, not a scanline buffer
+    // just use a temp staging area for now
+    const auto srcRowBytes = dstInfo.width();
+    auto j = 0;
+    for (j = 0; j < dstInfo.height(); ++j) {
+        auto dstRow = static_cast<uint8_t *>(dst) + rowBytes * j;
+        auto srcRow = fTexture->pData + srcRowBytes * j;
+        memcpy(dstRow, srcRow, srcRowBytes);
     }
+    *rowsDecodedPtr = j;
 
     return SkCodec::kSuccess;
 }

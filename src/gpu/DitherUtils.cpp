@@ -60,7 +60,7 @@ float DitherRangeForConfig(SkColorType dstColorType) {
 
         // Unknown
         case kUnknown_SkColorType:
-        case kRGBA_BC7_SkColorType:
+        case kRGBA_ASTC4x4_SkColorType:
         // Half
         case kA16_float_SkColorType:
         case kR16G16_float_SkColorType:

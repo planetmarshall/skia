@@ -400,7 +400,7 @@ SkBlitter* SkRasterPipelineBlitter::Create(const SkPixmap& dst,
             case kR16_unorm_SkColorType:
             case kR16G16_unorm_SkColorType:
             case kR16G16B16A16_unorm_SkColorType:
-            case kRGBA_BC7_SkColorType:
+            case kRGBA_ASTC4x4_SkColorType:
                 blitter->fDitherRate = 0.0f;
                 break;
         }
