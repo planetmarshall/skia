@@ -208,6 +208,8 @@ public:
             case kInvertedCMYK_Color:
             case kYCCK_Color:
                 return 4 * fBitsPerComponent;
+            case kHW_Compressed:
+                return fBitsPerComponent;
         }
         SkASSERT(false);
         return 0;
